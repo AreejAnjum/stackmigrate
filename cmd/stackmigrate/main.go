@@ -145,7 +145,7 @@ func load(args []string, stdin io.Reader) (*mapping.Result, error) {
 	if len(args) != 1 {
 		return nil, errors.New("expected exactly one PLAN.json argument (or - for stdin)")
 	}
-	var r io.Reader = stdin
+	r := stdin
 	if args[0] != "-" {
 		f, err := os.Open(args[0]) //nolint:gosec // reading the file the user named is the point
 		if err != nil {
