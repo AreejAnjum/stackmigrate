@@ -1,0 +1,1066 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_vpc.main",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cidr_block": "10.20.0.0/16",
+            "enable_dns_hostnames": true,
+            "tags": {
+              "Name": "shop-vpc",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.app",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cidr_block": "10.20.1.0/24",
+            "availability_zone": "eu-central-1a",
+            "tags": {
+              "Name": "shop-app",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.data",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "data",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cidr_block": "10.20.2.0/24",
+            "availability_zone": "eu-central-1b",
+            "tags": {
+              "Name": "shop-data",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_internet_gateway.gw",
+          "mode": "managed",
+          "type": "aws_internet_gateway",
+          "name": "gw",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "tags": {
+              "Name": "shop-igw",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_route_table.public",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "public",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "tags": {
+              "Name": "shop-public",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_security_group.web",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "web",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-web",
+            "description": "HTTPS from the internet",
+            "ingress": [
+              {
+                "from_port": 443,
+                "to_port": 443,
+                "protocol": "tcp",
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "ipv6_cidr_blocks": [
+                  "::/0"
+                ],
+                "self": false,
+                "security_groups": [],
+                "prefix_list_ids": [],
+                "description": "HTTPS"
+              },
+              {
+                "from_port": 22,
+                "to_port": 22,
+                "protocol": "tcp",
+                "cidr_blocks": [
+                  "198.51.100.0/24"
+                ],
+                "ipv6_cidr_blocks": [],
+                "self": false,
+                "security_groups": [],
+                "prefix_list_ids": [],
+                "description": "SSH from office"
+              }
+            ],
+            "egress": [
+              {
+                "from_port": 0,
+                "to_port": 0,
+                "protocol": "-1",
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "ipv6_cidr_blocks": [],
+                "self": false,
+                "security_groups": [],
+                "prefix_list_ids": [],
+                "description": ""
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_security_group.db",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "db",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-db",
+            "description": "Managed by Terraform",
+            "ingress": [],
+            "egress": []
+          }
+        },
+        {
+          "address": "aws_security_group_rule.db_from_web",
+          "mode": "managed",
+          "type": "aws_security_group_rule",
+          "name": "db_from_web",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "type": "ingress",
+            "from_port": 5432,
+            "to_port": 5432,
+            "protocol": "tcp",
+            "description": "PostgreSQL from the app servers"
+          }
+        },
+        {
+          "address": "aws_key_pair.deploy",
+          "mode": "managed",
+          "type": "aws_key_pair",
+          "name": "deploy",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "key_name": "shop-deploy",
+            "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJq0dYf0bVZ6S3Xq4q5n9yYt0m3sQhQ8Gx3o2s2b7m1P deploy@shop"
+          }
+        },
+        {
+          "address": "aws_instance.app[0]",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "ami": "ami-0a1b2c3d4e5f67890",
+            "instance_type": "m6i.xlarge",
+            "availability_zone": "eu-central-1a",
+            "root_block_device": [
+              {
+                "volume_size": 50,
+                "volume_type": "gp3"
+              }
+            ],
+            "user_data": "6c1b0c4f2a9e0c7d6e5f4a3b2c1d0e9f8a7b6c5d",
+            "tags": {
+              "Name": "shop-app-0",
+              "team": "shop"
+            }
+          },
+          "index": 0
+        },
+        {
+          "address": "aws_instance.app[1]",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "ami": "ami-0a1b2c3d4e5f67890",
+            "instance_type": "m6i.xlarge",
+            "availability_zone": "eu-central-1b",
+            "root_block_device": [
+              {
+                "volume_size": 50,
+                "volume_type": "gp3"
+              }
+            ],
+            "user_data": "6c1b0c4f2a9e0c7d6e5f4a3b2c1d0e9f8a7b6c5d",
+            "tags": {
+              "Name": "shop-app-1",
+              "team": "shop"
+            }
+          },
+          "index": 1
+        },
+        {
+          "address": "aws_eip.app",
+          "mode": "managed",
+          "type": "aws_eip",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "domain": "vpc",
+            "tags": {
+              "Name": "shop-app-ip",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_ebs_volume.uploads",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "uploads",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "availability_zone": "eu-central-1a",
+            "size": 200,
+            "type": "gp3",
+            "tags": {
+              "Name": "shop-uploads",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_volume_attachment.uploads",
+          "mode": "managed",
+          "type": "aws_volume_attachment",
+          "name": "uploads",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "device_name": "/dev/sdf"
+          }
+        },
+        {
+          "address": "aws_db_subnet_group.main",
+          "mode": "managed",
+          "type": "aws_db_subnet_group",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-db"
+          }
+        },
+        {
+          "address": "aws_db_instance.orders",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "orders",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "identifier": "shop-orders",
+            "engine": "postgres",
+            "engine_version": "16.4",
+            "instance_class": "db.m6g.large",
+            "allocated_storage": 100,
+            "multi_az": true,
+            "backup_window": "02:30-03:30",
+            "backup_retention_period": 14,
+            "username": "shop"
+          }
+        },
+        {
+          "address": "aws_db_instance.legacy_crm",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "legacy_crm",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "identifier": "crm",
+            "engine": "mysql",
+            "engine_version": "8.0.39",
+            "instance_class": "db.t3.medium",
+            "allocated_storage": 50,
+            "multi_az": false
+          }
+        },
+        {
+          "address": "aws_elasticache_replication_group.sessions",
+          "mode": "managed",
+          "type": "aws_elasticache_replication_group",
+          "name": "sessions",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "replication_group_id": "shop-sessions",
+            "engine": "redis",
+            "node_type": "cache.t4g.small",
+            "num_cache_clusters": 2
+          }
+        },
+        {
+          "address": "aws_s3_bucket.assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "shop-assets-prod",
+            "force_destroy": false,
+            "tags": {
+              "Name": "shop-assets",
+              "team": "shop"
+            }
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "versioning_configuration": [
+              {
+                "status": "Enabled"
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_eks_cluster.main",
+          "mode": "managed",
+          "type": "aws_eks_cluster",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-production-eks",
+            "version": "1.31"
+          }
+        },
+        {
+          "address": "aws_eks_node_group.general",
+          "mode": "managed",
+          "type": "aws_eks_node_group",
+          "name": "general",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cluster_name": "shop-production-eks",
+            "node_group_name": "general",
+            "instance_types": [
+              "m6i.xlarge"
+            ],
+            "scaling_config": [
+              {
+                "min_size": 3,
+                "max_size": 6,
+                "desired_size": 3
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_eks_node_group.batch",
+          "mode": "managed",
+          "type": "aws_eks_node_group",
+          "name": "batch",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cluster_name": "shop-production-eks",
+            "node_group_name": "batch",
+            "instance_types": [
+              "c6i.2xlarge"
+            ],
+            "scaling_config": [
+              {
+                "min_size": 0,
+                "max_size": 4,
+                "desired_size": 0
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_iam_role.eks",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "eks",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-eks-cluster"
+          }
+        },
+        {
+          "address": "aws_route53_zone.shop",
+          "mode": "managed",
+          "type": "aws_route53_zone",
+          "name": "shop",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop.example.de",
+            "comment": "public zone",
+            "vpc": []
+          }
+        },
+        {
+          "address": "aws_route53_record.www",
+          "mode": "managed",
+          "type": "aws_route53_record",
+          "name": "www",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "www.shop.example.de",
+            "type": "CNAME",
+            "ttl": 300,
+            "records": [
+              "shop.example.de"
+            ]
+          }
+        },
+        {
+          "address": "aws_route53_record.apex",
+          "mode": "managed",
+          "type": "aws_route53_record",
+          "name": "apex",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop.example.de",
+            "type": "A",
+            "alias": [
+              {
+                "name": "shop-alb-123.eu-central-1.elb.amazonaws.com",
+                "zone_id": "Z215JYRZR1TBD5",
+                "evaluate_target_health": true
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_lb.public",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "public",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-alb",
+            "load_balancer_type": "application",
+            "internal": false
+          }
+        },
+        {
+          "address": "aws_lb_target_group.app",
+          "mode": "managed",
+          "type": "aws_lb_target_group",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-app",
+            "port": 8080,
+            "protocol": "HTTP"
+          }
+        },
+        {
+          "address": "aws_secretsmanager_secret.stripe",
+          "mode": "managed",
+          "type": "aws_secretsmanager_secret",
+          "name": "stripe",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop/stripe-api-key"
+          }
+        },
+        {
+          "address": "aws_secretsmanager_secret.db_password",
+          "mode": "managed",
+          "type": "aws_secretsmanager_secret",
+          "name": "db_password",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop/db-password"
+          }
+        },
+        {
+          "address": "aws_sqs_queue.orders",
+          "mode": "managed",
+          "type": "aws_sqs_queue",
+          "name": "orders",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-orders",
+            "fifo_queue": false,
+            "visibility_timeout_seconds": 60
+          }
+        },
+        {
+          "address": "aws_lambda_function.thumbnails",
+          "mode": "managed",
+          "type": "aws_lambda_function",
+          "name": "thumbnails",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "function_name": "shop-thumbnails",
+            "runtime": "python3.12",
+            "memory_size": 512
+          }
+        },
+        {
+          "address": "aws_dynamodb_table.carts",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "carts",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "shop-carts",
+            "billing_mode": "PAY_PER_REQUEST",
+            "hash_key": "cart_id"
+          }
+        },
+        {
+          "address": "aws_cloudwatch_log_group.app",
+          "mode": "managed",
+          "type": "aws_cloudwatch_log_group",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "/shop/app",
+            "retention_in_days": 30
+          }
+        },
+        {
+          "address": "random_password.db",
+          "mode": "managed",
+          "type": "random_password",
+          "name": "db",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "length": 32,
+            "special": false
+          }
+        }
+      ],
+      "child_modules": [
+        {
+          "address": "module.analytics",
+          "resources": [
+            {
+              "address": "module.analytics.aws_s3_bucket.exports",
+              "mode": "managed",
+              "type": "aws_s3_bucket",
+              "name": "exports",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "bucket": "shop-analytics-exports"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "eu-central-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_vpc.main",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_subnet.app",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "app",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_subnet.data",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "data",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_internet_gateway.gw",
+          "mode": "managed",
+          "type": "aws_internet_gateway",
+          "name": "gw",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_route_table.public",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "public",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_security_group.web",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "web",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_security_group.db",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "db",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_security_group_rule.db_from_web",
+          "mode": "managed",
+          "type": "aws_security_group_rule",
+          "name": "db_from_web",
+          "provider_config_key": "aws",
+          "expressions": {
+            "security_group_id": {
+              "references": [
+                "aws_security_group.db.id",
+                "aws_security_group.db"
+              ]
+            },
+            "source_security_group_id": {
+              "references": [
+                "aws_security_group.web.id",
+                "aws_security_group.web"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_key_pair.deploy",
+          "mode": "managed",
+          "type": "aws_key_pair",
+          "name": "deploy",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_instance.app",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "app",
+          "provider_config_key": "aws",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "aws_subnet.app.id",
+                "aws_subnet.app"
+              ]
+            },
+            "vpc_security_group_ids": {
+              "references": [
+                "aws_security_group.web.id",
+                "aws_security_group.web"
+              ]
+            },
+            "key_name": {
+              "references": [
+                "aws_key_pair.deploy.key_name",
+                "aws_key_pair.deploy"
+              ]
+            }
+          },
+          "count_expression": {
+            "constant_value": 2
+          }
+        },
+        {
+          "address": "aws_eip.app",
+          "mode": "managed",
+          "type": "aws_eip",
+          "name": "app",
+          "provider_config_key": "aws",
+          "expressions": {
+            "instance": {
+              "references": [
+                "aws_instance.app[0].id",
+                "aws_instance.app[0]",
+                "aws_instance.app"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_ebs_volume.uploads",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "uploads",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_volume_attachment.uploads",
+          "mode": "managed",
+          "type": "aws_volume_attachment",
+          "name": "uploads",
+          "provider_config_key": "aws",
+          "expressions": {
+            "instance_id": {
+              "references": [
+                "aws_instance.app[0].id",
+                "aws_instance.app[0]",
+                "aws_instance.app"
+              ]
+            },
+            "volume_id": {
+              "references": [
+                "aws_ebs_volume.uploads.id",
+                "aws_ebs_volume.uploads"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_db_subnet_group.main",
+          "mode": "managed",
+          "type": "aws_db_subnet_group",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_db_instance.orders",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "orders",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_security_group_ids": {
+              "references": [
+                "aws_security_group.db.id",
+                "aws_security_group.db"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_db_instance.legacy_crm",
+          "mode": "managed",
+          "type": "aws_db_instance",
+          "name": "legacy_crm",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_elasticache_replication_group.sessions",
+          "mode": "managed",
+          "type": "aws_elasticache_replication_group",
+          "name": "sessions",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_s3_bucket.assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "assets",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_s3_bucket_versioning.assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "assets",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.assets.id",
+                "aws_s3_bucket.assets"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_eks_cluster.main",
+          "mode": "managed",
+          "type": "aws_eks_cluster",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_eks_node_group.general",
+          "mode": "managed",
+          "type": "aws_eks_node_group",
+          "name": "general",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cluster_name": {
+              "references": [
+                "aws_eks_cluster.main.name",
+                "aws_eks_cluster.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_eks_node_group.batch",
+          "mode": "managed",
+          "type": "aws_eks_node_group",
+          "name": "batch",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cluster_name": {
+              "references": [
+                "aws_eks_cluster.main.name",
+                "aws_eks_cluster.main"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_iam_role.eks",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "eks",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_route53_zone.shop",
+          "mode": "managed",
+          "type": "aws_route53_zone",
+          "name": "shop",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_route53_record.www",
+          "mode": "managed",
+          "type": "aws_route53_record",
+          "name": "www",
+          "provider_config_key": "aws",
+          "expressions": {
+            "zone_id": {
+              "references": [
+                "aws_route53_zone.shop.zone_id",
+                "aws_route53_zone.shop"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_route53_record.apex",
+          "mode": "managed",
+          "type": "aws_route53_record",
+          "name": "apex",
+          "provider_config_key": "aws",
+          "expressions": {
+            "zone_id": {
+              "references": [
+                "aws_route53_zone.shop.zone_id",
+                "aws_route53_zone.shop"
+              ]
+            }
+          }
+        },
+        {
+          "address": "aws_lb.public",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "public",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_lb_target_group.app",
+          "mode": "managed",
+          "type": "aws_lb_target_group",
+          "name": "app",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_secretsmanager_secret.stripe",
+          "mode": "managed",
+          "type": "aws_secretsmanager_secret",
+          "name": "stripe",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_secretsmanager_secret.db_password",
+          "mode": "managed",
+          "type": "aws_secretsmanager_secret",
+          "name": "db_password",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_sqs_queue.orders",
+          "mode": "managed",
+          "type": "aws_sqs_queue",
+          "name": "orders",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_lambda_function.thumbnails",
+          "mode": "managed",
+          "type": "aws_lambda_function",
+          "name": "thumbnails",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_dynamodb_table.carts",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "carts",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "aws_cloudwatch_log_group.app",
+          "mode": "managed",
+          "type": "aws_cloudwatch_log_group",
+          "name": "app",
+          "provider_config_key": "aws",
+          "expressions": {}
+        },
+        {
+          "address": "random_password.db",
+          "mode": "managed",
+          "type": "random_password",
+          "name": "db",
+          "provider_config_key": "aws",
+          "expressions": {}
+        }
+      ],
+      "module_calls": {
+        "analytics": {
+          "source": "./modules/analytics",
+          "module": {
+            "resources": [
+              {
+                "address": "aws_s3_bucket.exports",
+                "mode": "managed",
+                "type": "aws_s3_bucket",
+                "name": "exports",
+                "expressions": {}
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

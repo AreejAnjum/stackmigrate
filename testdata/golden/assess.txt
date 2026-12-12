@@ -1,0 +1,50 @@
+Readiness: 67%   (37 resources: 12 direct, 8 absorbed, 10 partial, 7 manual)
+Region:    eu-central-1 -> STACKIT eu01 (Frankfurt to STACKIT EU01 (Germany): same country)
+
+STATUS    AWS RESOURCE                                STACKIT
+direct    aws_eip.app                                 stackit_public_ip.app
+direct    aws_key_pair.deploy                         stackit_key_pair.deploy
+direct    aws_route53_record.www                      stackit_dns_record_set.www
+direct    aws_route53_zone.shop                       stackit_dns_zone.shop
+direct    aws_s3_bucket.assets                        stackit_objectstorage_bucket.assets
+direct    aws_security_group.db                       stackit_security_group.db
+direct    aws_security_group.web                      stackit_security_group.web
+direct    aws_security_group_rule.db_from_web         stackit_security_group.db rule
+direct    aws_subnet.app                              stackit_network.app
+direct    aws_subnet.data                             stackit_network.data
+direct    aws_volume_attachment.uploads               stackit_server_volume_attach.uploads
+direct    module.analytics.aws_s3_bucket.exports      stackit_objectstorage_bucket.analytics_exports
+absorbed  aws_db_subnet_group.main                    network acl
+absorbed  aws_eks_node_group.batch                    SKE node pool
+absorbed  aws_eks_node_group.general                  SKE node pool
+absorbed  aws_internet_gateway.gw                     project router
+absorbed  aws_lb_target_group.app                     load balancer
+absorbed  aws_route_table.public                      project router
+absorbed  aws_vpc.main                                stackit_network (per subnet)
+absorbed  random_password.db                          unchanged
+partial   aws_db_instance.legacy_crm                  stackit_mariadb_instance.legacy_crm
+partial   aws_db_instance.orders                      stackit_postgresflex_instance.orders
+partial   aws_ebs_volume.uploads                      stackit_volume.uploads
+partial   aws_eks_cluster.main                        stackit_ske_cluster.main
+partial   aws_elasticache_replication_group.sessions  stackit_valkey_instance.sessions
+partial   aws_instance.app[0]                         stackit_server.app_0
+partial   aws_instance.app[1]                         stackit_server.app_1
+partial   aws_secretsmanager_secret.db_password       stackit_secretsmanager_instance.secrets
+partial   aws_secretsmanager_secret.stripe            stackit_secretsmanager_instance.secrets
+partial   aws_sqs_queue.orders                        stackit_rabbitmq_instance.messaging
+manual    aws_cloudwatch_log_group.app                STACKIT Observability and Logs
+manual    aws_dynamodb_table.carts                    MongoDB Flex or PostgreSQL Flex
+manual    aws_iam_role.eks                            service accounts and role assignments
+manual    aws_lambda_function.thumbnails              SKE (Knative) or STACKIT Cloud Foundry
+manual    aws_lb.public                               stackit_application_load_balancer or an ingress controller
+manual    aws_route53_record.apex                     stackit_dns_record_set
+manual    aws_s3_bucket_versioning.assets             S3 API on STACKIT
+
+Needs a decision (7):
+  aws_cloudwatch_log_group.app: metrics and alerts move to STACKIT Observability (Prometheus and Grafana), logs to STACKIT Logs
+  aws_dynamodb_table.carts: no DynamoDB: MongoDB Flex fits document access, PostgreSQL Flex with JSONB fits key value access with SQL
+  aws_iam_role.eks: IAM works differently on STACKIT: create service accounts and grant project roles (stackit_authorization_project_role_assignment)
+  aws_lambda_function.thumbnails: no functions as a service: package the function as a container and run it on SKE, or on STACKIT Cloud Foundry
+  aws_lb.public: for workloads on SKE, an ingress controller behind a Service of type LoadBalancer is the usual replacement; for servers, use stackit_application_load_balancer and move the listener rules across
+  aws_route53_record.apex: alias records are AWS specific: point an A record at the STACKIT load balancer IP, or a CNAME at its host name
+  aws_s3_bucket_versioning.assets: bucket versioning is not part of the STACKIT provider; set it through the S3 API against the STACKIT endpoint if it is supported there
