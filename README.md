@@ -116,6 +116,19 @@ documentation for EU01.
 - **Never overwrites.** `generate` refuses to write into a directory that
   already has the files, so hand edits are safe.
 
+## Install
+
+```sh
+go install github.com/AreejAnjum/stackmigrate/cmd/stackmigrate@latest
+```
+
+or with Docker, mounting the directory that holds the plan:
+
+```sh
+docker build -t stackmigrate .
+docker run --rm -v "$PWD:/work" stackmigrate assess plan.json
+```
+
 ## Use in CI
 
 `assess -min-readiness N` exits with status 2 when readiness is below N, so a
